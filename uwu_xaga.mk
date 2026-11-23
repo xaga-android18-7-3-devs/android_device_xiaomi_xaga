@@ -11,14 +11,22 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from xaga device
 $(call inherit-product, device/xiaomi/xaga/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Device type
+# Select from phone, tablet, or foldable.
+UWU_DEVICE_TYPE := phone
+
+# Whether the device supports telephony
+# Select from true or false.
+UWU_SUPPORTS_TELEPHONY := true
+
+# Inherit some common uwuAOSP stuff.
+$(call inherit-product, vendor/uwu/config/common.mk)
 
 PRODUCT_BRAND := POCO
 PRODUCT_DEVICE := xaga
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_MODEL := 22041216G
-PRODUCT_NAME := lineage_xaga
+PRODUCT_NAME := uwu_xaga
 PRODUCT_SYSTEM_NAME := xaga_global
 
 PRODUCT_CHARACTERISTICS := nosdcard
