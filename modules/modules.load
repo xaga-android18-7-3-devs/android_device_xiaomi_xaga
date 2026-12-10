@@ -1,8 +1,6 @@
 gt9886.ko
 gt9896s.ko
 spmi-mtk-mpu.ko
-rpmb.ko
-rpmb-mtk.ko
 clk-dbg-mt6895.ko
 nxp_i2c.ko
 p73.ko
@@ -148,7 +146,6 @@ mtk-swpm-dbg-v6895.ko
 jpeg-driver.ko
 mtk_ccd_remoteproc.ko
 ccd_rpmsg.ko
-v4l2-fwnode.ko
 imgsensor-glue.ko
 imgsensor.ko
 camera_eeprom.ko
