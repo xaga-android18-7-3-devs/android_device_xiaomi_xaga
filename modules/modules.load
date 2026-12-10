@@ -96,6 +96,7 @@ mtk-vow.ko
 mtk-scp-vow.ko
 cmdq-sec-drv.ko
 cmdq-test.ko
+bluetooth.ko
 btif_drv.ko
 connadp.ko
 connscp.ko
