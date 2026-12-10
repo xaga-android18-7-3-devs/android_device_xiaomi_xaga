@@ -1,3 +1,4 @@
+mtk-gki-compat.ko
 dbgtop-drm.ko
 mtk_sync.ko
 mtk_disp_notify.ko
