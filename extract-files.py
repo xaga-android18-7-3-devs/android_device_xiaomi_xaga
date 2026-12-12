@@ -31,6 +31,34 @@ _displayservice_ctor_vtable = (
     rb'N7lineage10frameworks14displayservice4V1_01[45]I[A-Za-z0-9_]*E'
 )
 
+# libwa_widelens_undistort.so is OpenCV-based and builds OpenCV's imgproc remap
+# kernels at runtime with "-cl-fast-relaxed-math".  The Mali r54p1 userspace we
+# ship hangs forever inside clBuildProgram() for
+# remap_bilinear_src_u8_map_f32_y_uv_quality_high_with_centor_protect when that
+# alias is used, which wedges the camera HAL's P2 streaming thread on every
+# ultrawide (0.6x in MIUI camera) session.  -cl-mad-enable alone compiles fine
+# and is part of what the alias implies, so swap the 23 byte literal in place.
+_ldc_fast_math_opt = b' -cl-fast-relaxed-math '
+_ldc_safe_math_opt = b' -cl-mad-enable        '
+
+
+def _ldc_drop_fast_relaxed_math_impl(
+    ctx, file, file_path, *args, tmp_dir=None, **kwargs
+):
+    with open(file_path, 'rb') as f:
+        data = f.read()
+
+    assert len(_ldc_fast_math_opt) == len(_ldc_safe_math_opt)
+    count = data.count(_ldc_fast_math_opt)
+    if count != 1:
+        raise ValueError(
+            f'{file_path}: expected exactly one {_ldc_fast_math_opt!r}, found {count}'
+        )
+
+    with open(file_path, 'wb') as f:
+        f.write(data.replace(_ldc_fast_math_opt, _ldc_safe_math_opt))
+
+
 namespace_imports = [
     'hardware/mediatek',
     'hardware/mediatek/libion_mtk',
@@ -75,6 +103,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libutils.so', 'libutils-v32.so'),
     ('vendor/lib64/mt6895/libcam.hal3a.so', 'vendor/lib64/mt6895/libcam.hal3a.ctrl.so', 'vendor/lib64/mt6895/libmtkcam_request_requlator.so'): blob_fixup()
         .add_needed('libprocessgroup_shim.so'),
+    'vendor/lib64/libwa_widelens_undistort.so': blob_fixup()
+        .call(_ldc_drop_fast_relaxed_math_impl),
     'vendor/lib64/libalhLDC.so': blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')
         .clear_symbol_version('AHardwareBuffer_describe')
