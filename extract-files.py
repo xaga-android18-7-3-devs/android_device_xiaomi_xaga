@@ -64,6 +64,7 @@ namespace_imports = [
     'hardware/mediatek/libion_mtk',
     'hardware/xiaomi',
     'vendor/xiaomi/mt6895-common',
+    'vendor/xiaomi/libmali-r54',
 ]
 
 lib_fixups: lib_fixups_user_type = {
