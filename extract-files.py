@@ -65,6 +65,7 @@ namespace_imports = [
     'hardware/xiaomi',
     'vendor/xiaomi/mt6895-common',
     'vendor/xiaomi/libmali-r54',
+    'vendor/xiaomi/xaga-vndk202504',
 ]
 
 lib_fixups: lib_fixups_user_type = {

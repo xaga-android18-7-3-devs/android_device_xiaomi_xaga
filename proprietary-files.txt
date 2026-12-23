@@ -593,7 +593,6 @@ vendor/lib64/mt6895/xagas5khm2_mipi_raw_tuning.so;SYMLINK=vendor/lib64/xagas5khm
 vendor/bin/batterysecret
 
 # Display Configs
-vendor/etc/cust_color.xml
 vendor/etc/cust_color_36.xml
 vendor/etc/cust_color_42.xml
 

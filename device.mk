@@ -63,6 +63,16 @@ PRODUCT_PACKAGES += \
     init.project.rc \
     init.xaga.rc
 
+# Display
+# Aristotle (13T VNDK 202504) composer3 / allocator V2 / PQ AIDL stack.
+# The LCD panel XMLs/LUTs are adapted from 13T's schema to xaga's panels.
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,device/xiaomi/xaga/configs/display/vendor,$(TARGET_COPY_OUT_VENDOR)) \
+    $(call find-copy-subdir-files,*,device/xiaomi/xaga/configs/display/odm,$(TARGET_COPY_OUT_ODM))
+
+PRODUCT_COPY_FILES += \
+    device/xiaomi/xaga/configs/display/odm/etc/l16_36_02_0b_dsc_vdo_pq.xml:$(TARGET_COPY_OUT_ODM)/etc/l16_42_02_0a_dsc_vdo_pq.xml
+
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 31
 
@@ -76,3 +86,4 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/xaga/xaga-vendor.mk)
+$(call inherit-product, vendor/xiaomi/xaga-vndk202504/xaga-vndk202504-vendor.mk)
