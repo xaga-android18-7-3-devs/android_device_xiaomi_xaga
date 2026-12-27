@@ -68,7 +68,8 @@ PRODUCT_PACKAGES += \
 # The LCD panel XMLs/LUTs are adapted from 13T's schema to xaga's panels.
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,device/xiaomi/xaga/configs/display/vendor,$(TARGET_COPY_OUT_VENDOR)) \
-    $(call find-copy-subdir-files,*,device/xiaomi/xaga/configs/display/odm,$(TARGET_COPY_OUT_ODM))
+    $(call find-copy-subdir-files,*,device/xiaomi/xaga/configs/display/odm,$(TARGET_COPY_OUT_ODM)) \
+    $(call find-copy-subdir-files,*,device/xiaomi/xaga/configs/display/product,$(TARGET_COPY_OUT_PRODUCT))
 
 PRODUCT_COPY_FILES += \
     device/xiaomi/xaga/configs/display/odm/etc/l16_36_02_0b_dsc_vdo_pq.xml:$(TARGET_COPY_OUT_ODM)/etc/l16_42_02_0a_dsc_vdo_pq.xml
