@@ -75,9 +75,14 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     'vendor/bin/mi_thermald': blob_fixup()
         .binary_regex_replace(b'%d/on', b'%d/..'),
-    'vendor/etc/sensors/hals.conf': blob_fixup()
-        .regex_replace('android.hardware.sensors@2.X-subhal-mediatek.so', 'android.hardware.sensors@2.0-subhal-impl-1.0.so')
-        .regex_replace('sensors.touch.detect.so', 'sensors.dynamic_sensor_hal.so'),
+    # The new libhfmanager (from the connectivity stack) renamed
+    # HfManager::requestCustomCmd() to HfManager::customCmd().  Patch the old
+    # camera sensorprovider blob to call the new symbol (keeping the dynstr
+    # slot length unchanged).
+    'vendor/lib64/mt6895/libcam.utils.sensorprovider.so': blob_fixup()
+        .binary_regex_replace(
+            b'_ZN9HfManager16requestCustomCmdEiP10custom_cmd',
+            lambda m: b'_ZN9HfManager9customCmdEiP10custom_cmd'.ljust(len(m.group(0)), b'\x00')),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
     'vendor/etc/libnfc-nxp.conf': blob_fixup()
