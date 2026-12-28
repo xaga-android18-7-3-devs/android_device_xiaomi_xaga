@@ -23,6 +23,10 @@ BOARD_SUPER_IMAGE_IN_UPDATE_PACKAGE := true
 ODM_MANIFEST_SKUS += xagain
 ODM_MANIFEST_XAGAIN_FILES := $(DEVICE_PATH)/sku/manifest_xagain.xml
 
+# VINTF manifest from the Aristotle connectivity stack
+DEVICE_MANIFEST_FILE += \
+    vendor/xiaomi/xaga-vndk202504/proprietary/vendor/etc/vintf/manifest/gnss-default.xml
+
 # Kernel
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.load.recovery))
