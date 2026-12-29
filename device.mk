@@ -74,6 +74,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/xiaomi/xaga/configs/display/odm/etc/l16_36_02_0b_dsc_vdo_pq.xml:$(TARGET_COPY_OUT_ODM)/etc/l16_42_02_0a_dsc_vdo_pq.xml
 
+# Camera parameter file (not valid standalone XML; installed as prebuilt_etc)
+PRODUCT_PACKAGES += \
+    gma_custom.xml
+
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 31
 

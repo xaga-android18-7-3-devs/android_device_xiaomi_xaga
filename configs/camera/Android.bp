@@ -1,0 +1,6 @@
+prebuilt_etc {
+    name: "gma_custom.xml",
+    src: "gma_custom.xml",
+    sub_dir: "camera",
+    vendor: true,
+}
