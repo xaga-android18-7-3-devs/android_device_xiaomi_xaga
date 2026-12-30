@@ -87,7 +87,14 @@ PRODUCT_COPY_FILES += \
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    device/xiaomi/xaga-vndk202504
+
+# Audio
+# Compatibility shim that exposes Aristotle's mtk_speech_enh parser under the
+# C symbol expected by the AP-side Aurisys capture path.
+PRODUCT_PACKAGES += \
+    lib_speech_enh
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/xaga/xaga-vendor.mk)
