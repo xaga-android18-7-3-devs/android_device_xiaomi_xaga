@@ -96,6 +96,7 @@ mtk-vmm-regulator.ko
 mtk-vow.ko
 mtk-scp-vow.ko
 cmdq-sec-drv.ko
+mtk_disp_sec.ko
 cmdq-test.ko
 bluetooth.ko
 btif_drv.ko
